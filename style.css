@@ -1,0 +1,59 @@
+:root {
+    --bg: #020205;
+    --emerald: #50C878;
+    --dark-blue: #001f3f;
+    --text: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'General Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background VFX */
+#vfx-canvas {
+    position: fixed; top: 0; left: 0; z-index: -1;
+    background: radial-gradient(circle at center, var(--dark-blue) 0%, var(--bg) 100%);
+}
+
+/* Loader Fix */
+.loader {
+    position: fixed; inset: 0; background: #000;
+    z-index: 2000; display: flex; flex-direction: column; 
+    justify-content: center; align-items: center;
+}
+.loader-text { font-family: 'Clash Display'; font-size: 2rem; letter-spacing: 12px; margin-bottom: 20px; }
+.loader-bar { width: 0%; height: 2px; background: var(--emerald); transition: width 0.5s ease; }
+
+/* Nav */
+nav { position: fixed; top: 0; width: 100%; padding: 2rem 5%; display: flex; justify-content: space-between; z-index: 100; }
+.logo { font-family: 'Clash Display'; font-weight: 700; font-size: 1.5rem; color: var(--emerald); }
+.nav-links a { text-decoration: none; color: #fff; margin-left: 2rem; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+
+/* Hero Section */
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.brand-name { font-family: 'Clash Display'; font-size: clamp(3rem, 10vw, 7rem); line-height: 0.9; margin-bottom: 1rem; }
+.emerald { color: var(--emerald); }
+.tagline { color: #888; font-weight: 300; letter-spacing: 3px; margin-bottom: 3rem; font-size: 0.8rem; text-transform: uppercase; }
+
+.intro-box {
+    min-height: 120px; font-size: 1.1rem; line-height: 1.8;
+    color: #ccc; max-width: 700px; margin: 0 auto;
+}
+
+/* Redirection Cards */
+.showcase { padding: 10rem 5%; }
+.section-title { font-family: 'Clash Display'; font-size: 3rem; margin-bottom: 5rem; }
+.work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.work-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(80, 200, 120, 0.1);
+    padding: 3rem 2rem; border-radius: 24px;
+    transition: 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    backdrop-filter: blur(10px);
+}
+.work-card:hover { border-color: var(--emerald); transform: scale(1.02); background: rgba(80, 200, 120, 0.03); }
+.work-card h3 { color: var(--emerald); margin-bottom: 1rem; }
